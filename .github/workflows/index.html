@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Civil Billing / QS Engineer Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- FAVICON USING YOUR PHOTO -->
+  <link rel="icon" type="image/jpeg" href="Photo.jpg" />
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2d9ddf;
+      --secondary: #4fd1c5;
+      --accent: #f6ad55;
+      --nav-dark: #020617;
+      --nav-light: #111827;
+      --bg-gradient-start: #020617;
+      --bg-gradient-mid: #0f172a;
+      --bg-gradient-end: #111827;
+      --card-bg: rgba(15, 23, 42, 0.96);
+      --text-main: #f9fafb;
+      --muted: #9ca3af;
+      --shadow-3d: 0 20px 60px rgba(0, 0, 0, 0.65);
+      --radius-lg: 18px;
+      --transition-fast: 0.25s ease-out;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at top left, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
+      min-height: 100vh;
+    }
+
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 90px 18px 60px;
+    }
+
+    section {
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+    }
+
+    h2.section-title {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 26px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(135deg, #020617, var(--nav-dark), var(--nav-light));
+      border-bottom: 1px solid rgba(30, 64, 175, 0.8);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background: linear-gradient(135deg, #020617, #020617, #000000);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      border-bottom-color: rgba(59, 130, 246, 0.9);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #e5e7eb;
+    }
+
+    .nav-logo span {
+      width: 26px;
+      height: 26px;
+      border-radius: 10px;
+      background: conic-gradient(from 210deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+      box-shadow: 0 0 18px rgba(96, 165, 250, 0.9);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .nav-links a {
+      color: #cbd5f5;
+      text-decoration: none;
+      position: relative;
+      padding: 6px 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      transition: color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .nav-links a::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.5), rgba(15, 23, 42, 0.1));
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+      z-index: -1;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      bottom: 3px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .nav-links a:hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .nav-links a:hover::after {
+      width: calc(100% - 20px);
+    }
+
+    .nav-links a.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(56, 189, 248, 0.3));
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.75);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: radial-gradient(circle at top, #020617, #020617);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
+    }
+
+    .nav-toggle span {
+      width: 16px;
+      height: 2px;
+      background: #e5e7eb;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 2px;
+      background: #e5e7eb;
+      left: 0;
+      transition: transform 0.2s ease, top 0.2s ease;
+    }
+
+    .nav-toggle span::before { top: -5px; }
+    .nav-toggle span::after { top: 5px; }
+
+    .nav-toggle.open span {
+      background: transparent;
+    }
+
+    .nav-toggle.open span::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    .nav-toggle.open span::after {
+      top: 0;
+      transform: rotate(-45deg);
+    }
+
+    /* HERO / PROFILE */
+    #profile {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.2fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.1rem, 3vw, 2.6rem);
+      margin-bottom: 6px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      font-size: 0.75rem;
+      margin-bottom: 8px;
+      color: #e5e7eb;
+    }
+
+    .hero-badge span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(22, 163, 74, 0.9);
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.6);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.9);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #e5e7eb;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-outline:hover {
+      background: rgba(15, 23, 42, 0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+    }
+
+    .btn-icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .hero-meta span::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.9);
+    }
+
+    .hero-photo-wrapper {
+      perspective: 1100px;
+    }
+
+    /* Smaller animated profile card */
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.45), rgba(15, 23, 42, 0.98));
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow-3d);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+      width: 260px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: floatCard 6s ease-in-out infinite;
+      transition: transform 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 10% 0%, rgba(248, 250, 252, 0.16), transparent 55%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.9);
+      animation-play-state: paused;
+    }
+
+    .hero-img {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: #020617;
+      width: 100%;
+      height: 260px;
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transform: scale(1);
+      transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1), filter 0.6s ease;
+      filter: saturate(1.05) contrast(1.08);
+    }
+
+    .hero-card:hover .hero-img img {
+      transform: scale(1.07) translateY(-4px);
+      filter: saturate(1.15) contrast(1.1);
+    }
+
+    .hero-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.68rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: #e5e7eb;
+    }
+
+    .hero-tag span.badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    @keyframes floatCard {
+      0%   { transform: translateY(0) rotateY(-6deg); }
+      50%  { transform: translateY(-8px) rotateY(0deg); }
+      100% { transform: translateY(0) rotateY(-6deg); }
+    }
+
+    /* SKILLS */
+    #skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      box-shadow: var(--shadow-3d);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      border-color: rgba(56, 189, 248, 0.9);
+    }
+
+    .skill-title {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #f9fafb;
+    }
+
+    .skill-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .skill-level {
+      height: 4px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(30, 64, 175, 0.7);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .skill-level span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    /* EXPERIENCE - NEW SERIAL NUMBER STYLING */
+    .experience-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .exp-card {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr);
+      gap: 16px;
+      padding: 14px 16px;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      box-shadow: var(--shadow-3d);
+      align-items: center;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .exp-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      border-color: rgba(56, 189, 248, 0.9);
+    }
+
+    /* 3D Glowing Serial Number Badge */
+    .exp-number {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(45, 157, 223, 0.25), rgba(79, 209, 197, 0.15));
+      border: 2px solid rgba(45, 157, 223, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #2d9ddf;
+      position: relative;
+      overflow: hidden;
+      text-shadow: 0 0 10px rgba(45, 157, 223, 0.8), 0 0 20px rgba(45, 157, 223, 0.5);
+      box-shadow: 
+        0 0 20px rgba(45, 157, 223, 0.6),
+        0 0 40px rgba(45, 157, 223, 0.3),
+        inset 0 0 20px rgba(79, 209, 197, 0.2),
+        0 8px 16px rgba(0, 0, 0, 0.4);
+      transform: translateZ(0);
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    .exp-number::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(45deg, rgba(45, 157, 223, 0.4), rgba(79, 209, 197, 0.2), rgba(246, 173, 85, 0.2));
+      border-radius: 16px;
+      z-index: -1;
+      animation: rotateBorder 6s linear infinite;
+    }
+
+    .exp-number::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(248, 250, 252, 0.3), transparent 60%);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    @keyframes glowPulse {
+      0% {
+        box-shadow: 
+          0 0 20px rgba(45, 157, 223, 0.6),
+          0 0 40px rgba(45, 157, 223, 0.3),
+          inset 0 0 20px rgba(79, 209, 197, 0.2),
+          0 8px 16px rgba(0, 0, 0, 0.4);
+        transform: translateZ(0) scale(1);
+      }
+      50% {
+        box-shadow: 
+          0 0 30px rgba(45, 157, 223, 0.8),
+          0 0 60px rgba(45, 157, 223, 0.5),
+          inset 0 0 30px rgba(79, 209, 197, 0.3),
+          0 12px 24px rgba(0, 0, 0, 0.5);
+        transform: translateZ(0) scale(1.05);
+      }
+      100% {
+        box-shadow: 
+          0 0 20px rgba(45, 157, 223, 0.6),
+          0 0 40px rgba(45, 157, 223, 0.3),
+          inset 0 0 20px rgba(79, 209, 197, 0.2),
+          0 8px 16px rgba(0, 0, 0, 0.4);
+        transform: translateZ(0) scale(1);
+      }
+    }
+
+    @keyframes rotateBorder {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .exp-card:hover .exp-number {
+      text-shadow: 0 0 15px rgba(45, 157, 223, 1), 0 0 30px rgba(45, 157, 223, 0.8);
+      box-shadow: 
+        0 0 40px rgba(45, 157, 223, 0.9),
+        0 0 80px rgba(45, 157, 223, 0.6),
+        inset 0 0 30px rgba(79, 209, 197, 0.3),
+        0 12px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .exp-content h3 {
+      font-size: 1rem;
+      color: #f9fafb;
+    }
+
+    .exp-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 4px 0 6px;
+    }
+
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.7rem;
+    }
+
+    .exp-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.96);
+      color: #e5e7eb;
+    }
+
+    /* SEARCH BAR */
+    .search-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .search-container input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.96);
+      color: #e5e7eb;
+      outline: none;
+      font-size: 0.85rem;
+    }
+
+    .search-container input::placeholder {
+      color: #6b7280;
+    }
+
+    .search-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #020617;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.75);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .search-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.9);
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      box-shadow: var(--shadow-3d);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.9);
+      border-color: rgba(56, 189, 248, 0.95);
+    }
+
+    .project-img {
+      position: relative;
+      overflow: hidden;
+      max-height: 170px;
+    }
+
+    .project-img img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .project-card:hover .project-img img {
+      transform: scale(1.08);
+    }
+
+    .project-body {
+      padding: 12px 14px 14px;
+    }
+
+    .project-body h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: #f9fafb;
+    }
+
+    .project-body p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.7rem;
+    }
+
+    .project-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.96);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-bottom: 18px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 52px;
+        right: 12px;
+        background: #020617;
+        border-radius: 16px;
+        border: 1px solid rgba(30, 64, 175, 0.8);
+        padding: 10px 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        min-width: 170px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity var(--transition-fast), transform var(--transition-fast);
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      #profile {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        margin-top: 10px;
+      }
+
+      .exp-card {
+        grid-template-columns: 60px minmax(0, 1fr);
+      }
+
+      .exp-number {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span></span>
+        <div>QS / BILLING ENGINEER</div>
+      </div>
+      <nav class="nav-links" id="navLinks">
+        <a href="#profile" class="active">PROFILE</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#experience">EXPERIENCE</a>
+        <a href="#projects">PROJECTS</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <!-- PROFILE -->
+    <section id="profile">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span>QS/BILLING ENGINEER</span>
+        </div>
+        <h1>Sanjeev Kumar Sharma</h1>
+        <p>
+          Result-oriented Civil Engineer with 15+ years in Construction Operations, Quantity Surveying, Planning, and Execution across Road and Infrastructure Projects, with strong MoRTH and IS code understanding.
+        </p>
+
+        <div class="hero-actions">
+          <a href="Resume.pdf" class="btn btn-primary" download>
+            <span class="btn-icon">⇩</span>
+            <span>Download Resume</span>
+          </a>
+          <a href="#experience" class="btn btn-outline">
+            <span class="btn-icon">★</span>
+            <span>View Experience</span>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <!-- <span>Based in Navi Mumbai, India</span> -->
+          <span>Highway/Expressway, Data Center, and Canal Projects</span>
+          <span>Strong in Billing, QS, and Planning</span>
+        </div>
+      </div>
+
+      <div class="hero-photo-wrapper">
+        <div class="hero-card">
+          <div class="hero-img">
+            <img src="Photo.jpeg" alt="Profile photo of Sanjeev Kumar Sharma" />
+            <div class="hero-tag">
+              <span class="badge-dot"></span>
+              QS / BILLING ENGINEER
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-subtitle">
+        Core Capabilities across Data analysis, Billing, Quantity Estimation, and Digital tools for Infrastructure and Building Projects.
+      </p>
+      <div id="skills-grid">
+        <div class="skill-card">
+          <div class="skill-title">Data Analysis</div>
+          <div class="skill-meta">
+            <span>Cleaning, Transforming & Interpreting</span>
+            <!-- <span>Advanced</span> -->
+          </div>
+          <div class="skill-level">
+            <span style="width: 92%;"></span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-title">Client Billing</div>
+          <div class="skill-meta">
+            <span>RA Bills & Documentation</span>
+            <!-- <span>Advanced</span> -->
+          </div>
+          <div class="skill-level">
+            <span style="width: 94%;"></span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-title">Sub-con Billing</div>
+          <div class="skill-meta">
+            <span>Subcontractor Bills & Checks</span>
+            <!-- <span>Advanced</span> -->
+          </div>
+          <div class="skill-level">
+            <span style="width: 90%;"></span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-title">Excel & Excel VBA</div>
+          <div class="skill-meta">
+            <span>Automation & Dashboards</span>
+            <!-- <span>Expert</span> -->
+          </div>
+          <div class="skill-level">
+            <span style="width: 96%;"></span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-title">AutoCAD 2D & 3D</div>
+          <div class="skill-meta">
+            <span>Drafting & Detailing</span>
+            <!-- <span>Advanced</span> -->
+          </div>
+          <div class="skill-level">
+            <span style="width: 88%;"></span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-title">SketchUp</div>
+          <div class="skill-meta">
+            <span>Concept & Visualization</span>
+            <!-- <span>Intermediate</span> -->
+          </div>
+          <div class="skill-level">
+            <span style="width: 80%;"></span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-title">Quantity Estimation</div>
+          <div class="skill-meta">
+            <span>Road & Building Works</span>
+            <!-- <span>Advanced</span> -->
+          </div>
+          <div class="skill-level">
+            <span style="width: 92%;"></span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-title">MS Project</div>
+          <div class="skill-meta">
+            <span>Planning & Tracking</span>
+            <!-- <span>Intermediate</span> -->
+          </div>
+          <div class="skill-level">
+            <span style="width: 82%;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE + SEARCH -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-subtitle">
+        Major roles across Infrastructure and Building Projects with key Responsibilities in Billing, Quantity Surveying, and Project Planning.
+      </p>
+
+      <div class="search-container">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by company, role, project, or location..."
+        />
+        <button class="search-btn" id="searchBtn">
+          <span>Search Experience</span>
+        </button>
+      </div>
+
+      <div class="experience-list" id="experienceList">
+        <article class="exp-card" data-keywords="Shubham EPC Data Center Navi Mumbai Senior Commercial Costing Engineer Billing QS Building">
+          <div class="exp-number">1</div>
+          <div class="exp-content">
+            <h3>Sr. Commercial & Costing Engineer – Shubham EPC Pvt. Ltd.</h3>
+            <div class="exp-meta">
+              Data Center Building Project, Navi Mumbai • 2025 – Present
+            </div>
+            <div class="exp-tags">
+              <span class="exp-tag">Progress Tracking</span>
+              <span class="exp-tag">Cash Flow</span>
+              <span class="exp-tag">Client Billing & Reconciliation</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card" data-keywords="APCO Infratech Jammu Katra HAM Highway Sr QS Engineer">
+          <div class="exp-number">2</div>
+          <div class="exp-content">
+            <h3>Sr. QS Engineer – APCO Infratech Pvt. Ltd.</h3>
+            <div class="exp-meta">
+              HAM Project, Jammu–Katra (PKG-17) • 2023 – 2025
+            </div>
+            <div class="exp-tags">
+              <span class="exp-tag">Progress Tracking</span>
+              <span class="exp-tag">Raising RFIs & Tracking</span>
+              <span class="exp-tag">Client Billing</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card" data-keywords="AG Construction Amritsar Jamnagar Greenfield Highway EPC Sr QS Engineer">
+          <div class="exp-number">3</div>
+          <div class="exp-content">
+            <h3>Sr. QS Engineer – AG Construction</h3>
+            <div class="exp-meta">
+              Amritsar–Jamnagar Greenfield Highway (NH-754K) (EPC) • 2021 – 2023
+            </div>
+            <div class="exp-tags">
+              <span class="exp-tag">Progress Monitoring</span>
+              <span class="exp-tag">Client & Subcontractor Billing</span>
+              <span class="exp-tag">Reconciliation of Material</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card" data-keywords="Ashapura Roadlines Ramban Banihal NH-44 QS Engineer">
+          <div class="exp-number">4</div>
+          <div class="exp-content">
+            <h3>QS Engineer – Ashapura Roadlines (Subcon – HCC)</h3>
+            <div class="exp-meta">
+              Ramban–Banihal (NH-44) • 2018 – 2021
+            </div>
+            <div class="exp-tags">
+              <span class="exp-tag">Progress Tracking</span>
+              <span class="exp-tag">Subcontractor Billing</span>
+              <span class="exp-tag">Drafting</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card" data-keywords="Ashapura Roadlines Kutchh Branch Canal QS Engineer">
+          <div class="exp-number">5</div>
+          <div class="exp-content">
+            <h3>QS Engineer – Ashapura Roadlines (Subcon – HCC)</h3>
+            <div class="exp-meta">
+              Kutchh Branch Canal (345.31 Cr.) • 2014 – 2018
+            </div>
+            <div class="exp-tags">
+              <span class="exp-tag">Progress Tracking</span>
+              <span class="exp-tag">Subcontractor Billing</span>
+              <span class="exp-tag">Drafting</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card" data-keywords="PBA Infrastructure Bhuj Bhachau SH-42 Asst QS Engineer Highway BOT">
+          <div class="exp-number">6</div>
+          <div class="exp-content">
+            <h3>Asst. QS Engineer – PBA Infrastructure Ltd.</h3>
+            <div class="exp-meta">
+              Bhuj–Bhachau Section (SH-42) BOT Project • 2011 – 2014
+            </div>
+            <div class="exp-tags">
+              <span class="exp-tag">Quantity Calculation</span>
+              <span class="exp-tag">Client Billing Docs</span>
+              <span class="exp-tag">BBS Preparation</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card" data-keywords="Darshan Construction Residential Educational Building Asst QS Engineer">
+          <div class="exp-number">7</div>
+          <div class="exp-content">
+            <h3>Asst. QS Engineer – Darshan Construction</h3>
+            <div class="exp-meta">
+              Residential & Educational Buildings, Faizabad–Lucknow • 2010 – 2011
+            </div>
+            <div class="exp-tags">
+              <span class="exp-tag">Quantity Calculation</span>
+              <span class="exp-tag">Client Documentation</span>
+              <span class="exp-tag">BBS Preparation</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-subtitle">
+        Selected Infrastructure and Building Works Highlighting Billing, Quantity Surveying, and Planning Responsibilities Across Different Sectors.
+      </p>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-img">
+            <img src="Jammu-Srinagar-National-Highway-now-NH-44-1024x682.webp" alt="Highway Project" />
+          </div>
+          <div class="project-body">
+            <h3>Greenfield Highway – EPC/HAM Package-Jammu & Kashmir</h3>
+            <p>End-to-end Quantity Tracking, Client Billing, and Subcontractor Reconciliation for a Major Greenfield Highway Section.</p>
+            <div class="project-tags">
+              <span class="project-tag">EPC/HAM</span>
+              <span class="project-tag">Highway</span>
+              <span class="project-tag">Billing</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-img">
+            <img src="Image-1.jpeg" alt="Data Center Project" />
+          </div>
+          <div class="project-body">
+            <h3>Data Center Project- Navi Mumbai</h3>
+            <p>Managed BOQ Updates, and Client Bills for Data Center Works with Strict Quality and Timeline Targets.</p>
+            <div class="project-tags">
+              <span class="project-tag">Data Center</span>
+              <span class="project-tag">QS</span>
+              <span class="project-tag">Planning</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-img">
+            <img src="Narmada-Canal-gujarat.webp" alt="Canal Project" />
+          </div>
+          <div class="project-body">
+            <h3>Kutch Branch Canal Project-Gujarat</h3>
+            <p>Prepared Precise Quantities, RA Bills, and MIS Reports for a High-Spec Narmada-Canal-Project-Gujarat.</p>
+            <div class="project-tags">
+              <span class="project-tag">Narmada Canal</span>
+              <!-- <span class="project-tag">Building</span>
+              <span class="project-tag">MIS</span> -->
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Sanjeev Kumar Sharma – Civil Billing / QS Engineer.
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+    const navbar = document.getElementById("navbar");
+    const navItems = navLinks.querySelectorAll("a");
+
+    navToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      navToggle.classList.toggle("open");
+    });
+
+    navItems.forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        navToggle.classList.remove("open");
+        navItems.forEach((l) => l.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
+    const expCards = Array.from(document.querySelectorAll(".exp-card") || []);
+
+    function filterExperience() {
+      if (!searchInput) return;
+      const query = searchInput.value.trim().toLowerCase();
+      expCards.forEach((card) => {
+        const keywords = (card.getAttribute("data-keywords") || "").toLowerCase();
+        const match = !query || keywords.includes(query);
+        card.style.display = match ? "grid" : "none";
+      });
+    }
+
+    if (searchBtn && searchInput) {
+      searchBtn.addEventListener("click", filterExperience);
+      searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") filterExperience();
+      });
+    }
+  </script>
+</body>
+</html>
